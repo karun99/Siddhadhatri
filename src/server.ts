@@ -1,5 +1,6 @@
 import { Skybridge } from "skybridge/server";
 import { z } from "zod";
+import { searchOpenAlex } from "./integrations/openalex.js";
 
 const notConfigured = (capability: string) => ({
   structuredContent: {
@@ -48,15 +49,39 @@ export const app = new Skybridge({
           annotations: { readOnlyHint: true, openWorldHint: true, destructiveHint: false },
           view: { component: "investigate-research-topic", description: "Research topic investigation" },
         },
-        async ({ topic }) => ({
-          ...notConfigured("Scholarly evidence discovery"),
-          structuredContent: {
-            status: "not_configured" as const,
-            topic,
-            sources: [],
-            synthesis: null,
-          },
-        }),
+        async ({ topic }) => {
+          try {
+            const sources = await searchOpenAlex(topic, { maxResults: 10 });
+            return {
+              structuredContent: {
+                status: "evidence_retrieved" as const,
+                topic,
+                provider: "OpenAlex",
+                sources,
+                synthesis: null,
+                note: "These are discovery records, not a completed literature review. Open-access full-text links are supplied only when OpenAlex marks a work open access.",
+              },
+              content: [{
+                type: "text" as const,
+                text: `Retrieved ${sources.length} scholarly metadata records for "${topic}" from OpenAlex. Full-text access is labelled separately; no literature synthesis has been generated.`,
+              }],
+            };
+          } catch {
+            return {
+              structuredContent: {
+                status: "provider_unavailable" as const,
+                topic,
+                sources: [],
+                synthesis: null,
+              },
+              content: [{
+                type: "text" as const,
+                text: "OpenAlex could not be reached. Try again later; no research results were fabricated.",
+              }],
+              isError: true,
+            };
+          }
+        },
       )
       .registerTool(
         {
