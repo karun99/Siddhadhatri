@@ -4,12 +4,13 @@
 
 SIDDHADHATRI is an open-source Personal Research Intelligence System. The first interface is a ChatGPT-compatible MCP App built with [Skybridge](https://github.com/alpic-ai/skybridge), TypeScript and React.
 
-> **Development status:** early foundation. The approved product specification is in [SPEC.md](./SPEC.md). Research-provider adapters, persistent storage, authentication and production authorization are not yet configured. The app deliberately returns explicit setup states instead of fabricating scholarly results or exposing unprotected records.
+> **Development status:** early foundation. The approved product specification is in [SPEC.md](./SPEC.md). Only OpenAlex metadata search is currently connected. Persistent storage, authentication, production authorization and additional provider adapters are not yet configured. The app deliberately returns explicit setup states instead of fabricating scholarly results or exposing unprotected records.
 
 ## Current foundation
 
 - Three MCP entry points: research opportunity discovery, topic investigation and project continuity.
 - Three matching interactive research views.
+- OpenAlex scholarly metadata search for topic investigation, with provenance and explicit open-access labelling.
 - Domain-level opportunity ranking heuristic with transparent inputs.
 - Deny-by-default memory access policy helpers.
 - Initial unit tests for ranking and memory access.
@@ -59,7 +60,7 @@ The core remains platform-independent. Skybridge provides the initial MCP/ChatGP
 1. Validate Skybridge bootstrap and MCP view rendering.
 2. Implement identity, OAuth and server-side authorization.
 3. Add PostgreSQL migrations, repository layer, tenant isolation and audit events.
-4. Add scholarly adapters (OpenAlex, Crossref, Semantic Scholar and Unpaywall) with rate limits and provenance.
+4. Expand scholarly adapters (Crossref, Semantic Scholar and Unpaywall) with rate limits and provenance.
 5. Implement project memory, semantic retrieval and knowledge graph.
 6. Add supervised workflows, approvals and specialist agents.
 7. Add evaluation, deployment and operational controls.
