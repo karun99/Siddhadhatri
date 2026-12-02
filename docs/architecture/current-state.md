@@ -16,7 +16,7 @@
 |---|---|---|
 | MCP app entry point | Scaffolded | Skybridge app registration |
 | Opportunity discovery tool | Contract/UI scaffold | Returns setup state; no live provider |
-| Topic investigation tool | Contract/UI scaffold | Returns setup state; no live provider |
+| Topic investigation tool | OpenAlex connected | Retrieves metadata records; no generated literature synthesis |
 | Project continuity tool | Contract/UI scaffold | Returns setup state; no project database |
 | Opportunity ranking | Initial heuristic | Tested domain helper; not a novelty score |
 | Memory access policy | Initial helper | Must be enforced by authenticated server services |
@@ -24,7 +24,8 @@
 | CI workflow | Added | Test, typecheck and build jobs |
 | Authentication/OAuth | Not implemented | Required before user data access |
 | PostgreSQL persistence | Not implemented | Migration and repository layer required |
-| Scholarly source adapters | Not implemented | API terms, quotas and attribution need validation |
+| OpenAlex adapter | Initial implementation | Metadata search with OA labelling; provider integration tests still needed |
+| Other scholarly adapters | Not implemented | API terms, quotas and attribution need validation |
 | Embeddings/pgvector | Not implemented | Provider and model selection remain configurable |
 | Knowledge graph persistence | Not implemented | Schema and graph service are future work |
 | Agent orchestration/workers | Not implemented | Approval, budgets and resumability required |
